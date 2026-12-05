@@ -17,7 +17,7 @@ public class UserDaoTest {
 
     @BeforeEach
     void open() throws SQLException{
-        db=new Database("jdbc:mysql://localhost:3306/messenger_test", "root", "armaxsovs");
+        db=new Database("jdbc:mysql://localhost:3306/messenger_test", "root", "giorgi123");
 
         Connection con=db.getConnection();
         Statement st=con.createStatement();
