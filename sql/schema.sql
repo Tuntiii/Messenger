@@ -10,13 +10,8 @@ CREATE TABLE users(
     CONSTRAINT chk_user_length CHECK (LENGTH(username) >= 3),
 
     #checks for password longer than 5 symbols
-    CONSTRAINT chk_password_length CHECK (LENGTH(password) >= 4),
+    CONSTRAINT chk_password_length CHECK (LENGTH(password) >= 4)
     
-    #checks for at least 1 number
-    CONSTRAINT chk_password_number CHECK (password REGEXP '[0-9]'),
-
-    #checks for at least 1 uppercase
-    CONSTRAINT chk_password_uppercase CHECK (password REGEXP '[A-Z]')
 );
 
 CREATE TABLE rooms (
@@ -60,13 +55,8 @@ CREATE TABLE users(
     CONSTRAINT chk_user_length CHECK (LENGTH(username) >= 3),
 
     #checks for password longer than 5 symbols
-    CONSTRAINT chk_password_length CHECK (LENGTH(password) >= 4),
-    
-    #checks for at least 1 number
-    CONSTRAINT chk_password_number CHECK (password REGEXP '[0-9]'),
-
-    #checks for at least 1 uppercase
-    CONSTRAINT chk_password_uppercase CHECK (password REGEXP '[A-Z]')
+    CONSTRAINT chk_password_length CHECK (LENGTH(password) >= 4)
+   
 );
 
 CREATE TABLE rooms (
@@ -97,9 +87,6 @@ CREATE TABLE messages (
     #private message to a deleted user is not needed.
     FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE CASCADE
 );
-
-
-
 
 
 
