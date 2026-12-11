@@ -73,6 +73,8 @@ public class ClientHandler implements Runnable, Recipient {
                         handleRooms(c);
                     } else if (name.equals("JOIN")) {
                         handleJoin(c);
+                    } else if (name.equals("W")) {
+                        handleWhisper(c);
                     } else if (name.equals("QUIT")) {
                         handleQuit(c);
                         break;
@@ -228,6 +230,36 @@ public class ClientHandler implements Runnable, Recipient {
             sb.setLength(sb.length() - 2);
         }
         send("OK Rooms: " + sb);
+    }
+
+    private void handleWhisper(Command c) throws SQLException {
+        String targetUsername = c.getArg(0);
+        String text = c.getArg(1);
+
+        if(targetUsername.equals(user.getUsername())){
+            send("ERROR You cannot message yourself");
+            return;
+        }
+
+        User targetUser=users.findByUsername(targetUsername);
+        if(targetUser==null){
+            send("ERROR User " + targetUsername + " not found");
+            return;
+        }
+
+        if(!chat.isOnline(targetUsername)){
+            send("ERROR " + targetUsername + " is not online" );
+            return;
+        }
+
+        if(text.length() > 500){
+            send("ERROR Message is too long (max 500)");
+            return;
+        }
+
+        Message saved=messages.savePrivateMessage(user.getId(), targetUser.getId(), text);
+        chat.sendPrivate(targetUsername, "PRIVATE " + saved.format());
+        send("OK Sent to " + targetUsername);
     }
     
     private void sendLastMessages() throws SQLException {
