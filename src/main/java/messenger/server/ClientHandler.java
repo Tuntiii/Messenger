@@ -69,10 +69,15 @@ public class ClientHandler implements Runnable, Recipient {
                         handleHistory(c);
                     } else if (name.equals("USERS")) {
                         handleUsers(c);
+                    } else if (name.equals("ROOMS")) {
+                        handleRooms(c);
+                    } else if (name.equals("JOIN")) {
+                        handleJoin(c);
                     } else if (name.equals("QUIT")) {
                         handleQuit(c);
                         break;
-                    } else {
+                    }
+                    else {
                         send("ERROR Not available yet");
                     }
                 } catch (InvalidCommandException e) {
@@ -191,6 +196,38 @@ public class ClientHandler implements Runnable, Recipient {
 
     private void handleQuit(Command c) {
         send("OK Bye!");
+    }
+
+    private void handleJoin(Command c) throws SQLException {
+        String targetName = c.getArg(0).toLowerCase();
+        if (!targetName.matches("[a-z0-9-]{2,30}")){
+            send("ERROR Room name must be 2-30 characters");
+            return;
+        }
+
+        if(currentRoom.getName().equals(targetName)){
+            send("ERROR You are already in " + targetName);
+            return;
+        }
+
+        Room newRoom = rooms.findOrCreate(targetName);
+        String oldRoomName=currentRoom.getName();
+        String username=user.getUsername();
+
+        chat.broadcastToRoom(oldRoomName, "INFO " + username + " left " + oldRoomName, username);
+        currentRoom = newRoom;
+    }
+
+    private void handleRooms(Command c) throws SQLException {
+        List <Room> allRooms=rooms.findAll();
+        StringBuilder sb = new StringBuilder();
+        for(Room room : allRooms) {
+            sb.append(room.getName()).append(", ");
+        }
+        if (sb.length() >= 2) {
+            sb.setLength(sb.length() - 2);
+        }
+        send("OK Rooms: " + sb);
     }
     
     private void sendLastMessages() throws SQLException {
