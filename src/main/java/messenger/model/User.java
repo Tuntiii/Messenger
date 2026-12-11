@@ -12,7 +12,7 @@ public class User {
         this.id = id;
         this.username = username;
         this.password = password;
-        createdAt = createdAt;
+        this.createdAt = createdAt;
     }
 
     public int getId() {

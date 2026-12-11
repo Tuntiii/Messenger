@@ -21,11 +21,12 @@ public class RoomDaoTest {
     void open() throws SQLException {
         db=new Database("jdbc:mysql://localhost:3306/messenger_test", "root", "giorgi123");
 
-        Connection con=db.getConnection();
-        Statement st=con.createStatement();
-        st.executeUpdate("DELETE FROM messages");
-        st.executeUpdate("DELETE FROM users");
-        st.executeUpdate("DELETE FROM rooms WHERE name <> 'general'");
+        try (Connection con = db.getConnection();
+             Statement st = con.createStatement()) {
+            st.executeUpdate("DELETE FROM messages");
+            st.executeUpdate("DELETE FROM users");
+            st.executeUpdate("DELETE FROM rooms WHERE name <> 'general'");
+        }
 
         roomDao=new RoomDao(db);
     }

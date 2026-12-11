@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RoomDao {
-    Database db;
+    private Database db;
 
     public RoomDao(Database db) {
         this.db = db;
