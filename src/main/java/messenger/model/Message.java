@@ -55,7 +55,7 @@ public class Message {
     }
 
     public String format(){
-        return "[" + sentAt.format(DateTimeFormatter.ofPattern("HH:mm")) + "]" + senderName + ": " + text;
+        return "[" + sentAt.format(DateTimeFormatter.ofPattern("HH:mm")) + "] " + senderName + ": " + text;
     }
 }
 
